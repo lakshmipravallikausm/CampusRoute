@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CampusRoute | Smart Campus Navigation{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #142d4e;
+            --navy-light: #1d416a;
+            --green: #3c9675;
+            --green-light: #e8f5ef;
+            --background: #f5f8fc;
+            --white: #ffffff;
+            --text: #26364a;
+            --muted: #8290a3;
+            --border: #e8edf3;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 17px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: var(--navy);
+            color: white;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .brand-name span {
+            color: var(--green);
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .nav-links a {
+            padding: 10px 13px;
+            border-radius: 9px;
+            color: #68778a;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--green-light);
+            color: var(--green);
+        }
+
+        .nav-cta {
+            background: var(--navy) !important;
+            color: white !important;
+            padding: 11px 18px !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--navy-light) !important;
+        }
+
+        .main-content {
+            max-width: 1250px;
+            margin: auto;
+            padding: 38px 28px 65px;
+            min-height: 75vh;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Manrope', sans-serif;
+            color: var(--navy);
+            font-size: clamp(27px, 4vw, 36px);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 19px;
+            border: none;
+            border-radius: 10px;
+            background: var(--green);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #307e62;
+            transform: translateY(-2px);
+        }
+
+        .btn-dark {
+            background: var(--navy);
+        }
+
+        .btn-dark:hover {
+            background: var(--navy-light);
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 23px;
+            box-shadow: 0 5px 20px rgba(20,45,78,.035);
+        }
+
+        .flash-message {
+            padding: 14px 17px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .flash-message.success {
+            background: #e8f5ef;
+            color: #267352;
+        }
+
+        .flash-message.warning,
+        .flash-message.error {
+            background: #fff4df;
+            color: #9a6b1d;
+        }
+
+        .footer {
+            background: var(--navy);
+            color: #c7d4e2;
+            padding: 28px;
+        }
+
+        .footer-content {
+            max-width: 1250px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            font-size: 12px;
+        }
+
+        .footer strong {
+            color: white;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: var(--green-light);
+            color: var(--navy);
+            border: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 850px) {
+            .mobile-menu {
+                display: block;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                padding: 13px 18px;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+            }
+
+            .main-content {
+                padding: 28px 18px 45px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <a href="{{ url_for('index') }}" class="brand">
+            <div class="brand-icon">⌖</div>
+            <div>
+                <div class="brand-name">Campus<span>Route</span></div>
+                <small>SMART CAMPUS NAVIGATION</small>
+            </div>
+        </a>
+
+        <button class="mobile-menu" onclick="toggleCampusMenu()">☰</button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="{{ url_for('index') }}"
+               class="{{ 'active' if request.endpoint == 'index' else '' }}">Home</a>
+
+            <a href="{{ url_for('campus_map') }}"
+               class="{{ 'active' if request.endpoint == 'campus_map' else '' }}">Campus Map</a>
+
+            <a href="{{ url_for('locations') }}"
+               class="{{ 'active' if request.endpoint == 'locations' else '' }}">Locations</a>
+
+            <a href="{{ url_for('departments') }}"
+               class="{{ 'active' if request.endpoint == 'departments' else '' }}">Departments</a>
+
+            <a href="{{ url_for('contact') }}"
+               class="{{ 'active' if request.endpoint == 'contact' else '' }}">Contact</a>
+
+            <a href="{{ url_for('route') }}" class="nav-cta">Find a Route ↗</a>
+
+        </div>
+    </div>
+</nav>
+
+<main class="main-content">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div>
+            <strong>CampusRoute</strong> — Making campus navigation simple.
+        </div>
+        <div>© 2026 CampusRoute. All rights reserved.</div>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

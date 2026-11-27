@@ -1,0 +1,131 @@
+
+{% extends "base.html" %}
+
+{% block title %}Route Finder | CampusRoute{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">CAMPUS NAVIGATION</span>
+    <h1>Find Your Route</h1>
+    <p>Discover the shortest path between two campus locations.</p>
+</section>
+
+<section class="card" style="max-width:850px;margin:30px auto;padding:32px;">
+
+    <form method="POST" action="{{ url_for('route') }}">
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+            <div>
+                <label for="source"><strong>Starting Location</strong></label>
+                <select id="source" name="source" required
+                        style="width:100%;padding:14px;margin-top:10px;border:1px solid #dce4ed;border-radius:10px;">
+                    <option value="">Choose starting point</option>
+                    {% for location in locations %}
+                    <option value="{{ location.name }}"
+                        {% if source == location.name %}selected{% endif %}>
+                        {{ location.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="destination"><strong>Destination</strong></label>
+                <select id="destination" name="destination" required
+                        style="width:100%;padding:14px;margin-top:10px;border:1px solid #dce4ed;border-radius:10px;">
+                    <option value="">Choose destination</option>
+                    {% for location in locations %}
+                    <option value="{{ location.name }}"
+                        {% if destination == location.name %}selected{% endif %}>
+                        {{ location.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn"
+                style="margin-top:25px;width:100%;padding:15px;border:0;cursor:pointer;">
+            Find Shortest Route →
+        </button>
+
+    </form>
+
+</section>
+
+
+{% if route_path %}
+
+<section class="card" style="max-width:850px;margin:30px auto;padding:32px;">
+
+    <div style="text-align:center;margin-bottom:25px;">
+        <span class="eyebrow">ROUTE FOUND</span>
+        <h2 style="color:#142d4e;margin-top:10px;">Your Campus Journey</h2>
+        <p style="color:#718096;">Shortest path between your selected locations</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:30px;">
+
+        <div style="background:#f1f7f5;padding:20px;border-radius:12px;">
+            <p style="color:#718096;margin:0;">Estimated Distance</p>
+            <h2 style="color:#287b60;margin:8px 0;">{{ distance }} m</h2>
+        </div>
+
+        <div style="background:#f1f5fa;padding:20px;border-radius:12px;">
+            <p style="color:#718096;margin:0;">Estimated Walking Time</p>
+            <h2 style="color:#142d4e;margin:8px 0;">{{ walking_time }} min</h2>
+        </div>
+
+    </div>
+
+    <h3 style="color:#142d4e;margin-bottom:20px;">Route Directions</h3>
+
+    <div style="padding-left:10px;">
+
+        {% for place in route_path %}
+
+        <div style="display:flex;align-items:center;gap:15px;margin-bottom:12px;">
+
+            <div style="width:38px;height:38px;border-radius:50%;
+                        background:#e5f3ed;color:#287b60;
+                        display:flex;align-items:center;justify-content:center;
+                        font-weight:700;flex-shrink:0;">
+                {{ loop.index }}
+            </div>
+
+            <div style="background:#f7f9fc;padding:13px 18px;
+                        border-radius:10px;flex:1;">
+                <strong style="color:#142d4e;">{{ place }}</strong>
+
+                {% if loop.first %}
+                <span style="color:#287b60;font-size:12px;"> · START</span>
+                {% elif loop.last %}
+                <span style="color:#287b60;font-size:12px;"> · DESTINATION</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        {% if not loop.last %}
+        <div style="margin-left:18px;height:18px;border-left:2px dashed #a9cdbb;"></div>
+        {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+    <div style="margin-top:25px;text-align:center;">
+        <a href="{{ url_for('route') }}" class="btn"
+           style="display:inline-block;text-decoration:none;padding:12px 25px;">
+            Find Another Route
+        </a>
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

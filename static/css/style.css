@@ -1,0 +1,109 @@
+
+/* =====================================
+   CAMPUSROUTE - GLOBAL STYLES
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+::selection {
+    background: #ccebdd;
+    color: #142d4e;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f5f8fc;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b7cdbf;
+    border-radius: 20px;
+}
+
+/* Cards */
+
+.card {
+    transition: border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 28px rgba(20, 45, 78, .07);
+}
+
+/* Buttons */
+
+.btn {
+    transition: all .25s ease;
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+/* Form elements */
+
+input:focus,
+select:focus {
+    outline: none;
+}
+
+/* Links */
+
+a {
+    transition: color .2s ease;
+}
+
+/* Responsive improvements */
+
+@media(max-width: 600px) {
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+}
+
+/* Page animation */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-content {
+    animation: fadeUp .45s ease;
+}

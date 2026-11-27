@@ -1,0 +1,183 @@
+
+{% extends "base.html" %}
+
+{% block title %}About & Contact | CampusRoute{% endblock %}
+
+{% block head %}
+<style>
+    .about-hero {
+        background: linear-gradient(120deg, #142d4e, #204d70);
+        padding: 45px;
+        border-radius: 20px;
+        color: white;
+        margin-bottom: 28px;
+    }
+
+    .about-hero h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 29px;
+        margin-bottom: 14px;
+    }
+
+    .about-hero p {
+        color: #d0dce8;
+        font-size: 14px;
+        line-height: 1.9;
+        max-width: 750px;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .contact-card {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .contact-icon {
+        width: 47px;
+        height: 47px;
+        flex-shrink: 0;
+        background: var(--green-light);
+        color: var(--green);
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        font-size: 21px;
+    }
+
+    .contact-card h3 {
+        color: var(--navy);
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .contact-card p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .about-bottom {
+        margin-top: 25px;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .about-bottom h3 {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .about-bottom p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    @media(max-width: 650px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .about-hero {
+            padding: 28px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">GET TO KNOW US</div>
+    <h1>About CampusRoute</h1>
+    <p>Making campus exploration easier and more convenient.</p>
+</div>
+
+<section class="about-hero">
+
+    <h2>Navigate Smarter. Explore Better.</h2>
+
+    <p>
+        CampusRoute is a smart campus navigation web application
+        designed to help students, faculty and visitors easily
+        discover important places within a college campus.
+
+        From academic departments and classrooms to laboratories
+        and student facilities, CampusRoute brings campus
+        information together in one simple platform.
+    </p>
+
+</section>
+
+<div class="contact-grid">
+
+    <div class="card contact-card">
+        <div class="contact-icon">⌖</div>
+        <div>
+            <h3>Campus Locations</h3>
+            <p>
+                Discover important campus buildings,
+                classrooms, laboratories and facilities.
+            </p>
+        </div>
+    </div>
+
+    <div class="card contact-card">
+        <div class="contact-icon">➤</div>
+        <div>
+            <h3>Smart Navigation</h3>
+            <p>
+                Select your starting point and destination
+                to plan your campus journey.
+            </p>
+        </div>
+    </div>
+
+    <div class="card contact-card">
+        <div class="contact-icon">▦</div>
+        <div>
+            <h3>Department Directory</h3>
+            <p>
+                Access academic department details,
+                buildings and floor information.
+            </p>
+        </div>
+    </div>
+
+    <div class="card contact-card">
+        <div class="contact-icon">◎</div>
+        <div>
+            <h3>User Friendly</h3>
+            <p>
+                A simple and clean interface designed
+                for easy campus exploration.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<div class="card about-bottom">
+    <h3>CampusRoute</h3>
+
+    <p>
+        A Python Flask based Smart Campus Navigation Project.<br>
+        Designed to make finding places around campus simple.
+    </p>
+
+    <div style="margin-top:20px;">
+        <a href="{{ url_for('route') }}" class="btn">
+            Start Exploring →
+        </a>
+    </div>
+</div>
+
+{% endblock %}

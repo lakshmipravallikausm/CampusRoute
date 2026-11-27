@@ -1,0 +1,166 @@
+
+{% extends "base.html" %}
+
+{% block title %}Locations | CampusRoute{% endblock %}
+
+{% block head %}
+<style>
+    .search-box {
+        display: flex;
+        gap: 10px;
+        background: white;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        margin-bottom: 27px;
+    }
+
+    .search-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 10px;
+        font-size: 14px;
+        font-family: inherit;
+        min-width: 0;
+    }
+
+    .locations-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .location-item {
+        transition: .2s;
+    }
+
+    .location-item:hover {
+        transform: translateY(-4px);
+        border-color: #b9dece;
+    }
+
+    .category-tag {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        background: var(--green-light);
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+        margin-bottom: 14px;
+    }
+
+    .location-item h3 {
+        color: var(--navy);
+        font-size: 16px;
+        margin-bottom: 9px;
+    }
+
+    .location-item p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+        min-height: 40px;
+    }
+
+    .building-info {
+        border-top: 1px solid var(--border);
+        margin-top: 16px;
+        padding-top: 13px;
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 45px 20px;
+        color: var(--muted);
+    }
+
+    @media(max-width: 800px) {
+        .locations-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 500px) {
+        .locations-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .search-box {
+            flex-wrap: wrap;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">CAMPUS DIRECTORY</div>
+    <h1>Find a Location</h1>
+    <p>Search and discover places across your college campus.</p>
+</div>
+
+<form method="GET" action="{{ url_for('locations') }}" class="search-box">
+
+    <input type="text"
+           name="search"
+           value="{{ search }}"
+           placeholder="Search classrooms, labs, offices...">
+
+    <button type="submit" class="btn">
+        Search ↗
+    </button>
+
+    {% if search %}
+    <a href="{{ url_for('locations') }}" class="btn btn-dark">
+        Clear
+    </a>
+    {% endif %}
+
+</form>
+
+<div class="locations-grid">
+
+    {% for location in locations %}
+
+    <div class="card location-item">
+
+        <span class="category-tag">
+            {{ location.category }}
+        </span>
+
+        <h3>{{ location.name }}</h3>
+
+        <p>{{ location.description }}</p>
+
+        <div class="building-info">
+            <strong>Building:</strong> {{ location.building }}
+        </div>
+
+        <a href="{{ url_for('route') }}"
+           class="feature-link"
+           style="display:inline-block;margin-top:15px;">
+            Find Route →
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="card empty-state">
+        <h3>No locations found</h3>
+        <p style="margin-top:10px;">
+            Try searching with a different keyword.
+        </p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

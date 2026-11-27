@@ -1,0 +1,134 @@
+
+{% extends "base.html" %}
+
+{% block title %}Campus Map | CampusRoute{% endblock %}
+
+{% block head %}
+<style>
+    .map-intro {
+        background: linear-gradient(120deg, #e8f5ef, #f3f8fc);
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .map-intro h2 {
+        color: var(--navy);
+        font-size: 19px;
+        margin-bottom: 8px;
+    }
+
+    .map-intro p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .location-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 17px;
+    }
+
+    .location-card {
+        transition: .2s;
+    }
+
+    .location-card:hover {
+        transform: translateY(-4px);
+        border-color: #b7dfcd;
+    }
+
+    .location-symbol {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--green-light);
+        color: var(--green);
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    .location-card h3 {
+        color: var(--navy);
+        font-size: 16px;
+        margin-bottom: 7px;
+    }
+
+    .location-card p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 13px;
+    }
+
+    .location-building {
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    @media(max-width: 800px) {
+        .location-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 500px) {
+        .location-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">EXPLORE YOUR CAMPUS</div>
+    <h1>Campus Map</h1>
+    <p>Discover important places and facilities around your campus.</p>
+</div>
+
+<div class="map-intro">
+    <h2>Welcome to CampusRoute Navigation</h2>
+    <p>
+        Explore the available campus locations below.
+        Select a location to find more information or use
+        the Route Finder to plan your journey.
+    </p>
+</div>
+
+<div class="location-grid">
+
+    {% for location in locations %}
+    <div class="card location-card">
+
+        <div class="location-symbol">⌖</div>
+
+        <h3>{{ location.name }}</h3>
+
+        <p>{{ location.description }}</p>
+
+        <div class="location-building">
+            {{ location.category }} · {{ location.building }}
+        </div>
+
+        <div style="margin-top:17px;">
+            <a href="{{ url_for('route') }}" class="feature-link">
+                Find Route →
+            </a>
+        </div>
+
+    </div>
+    {% else %}
+    <div class="card">
+        No campus locations available.
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

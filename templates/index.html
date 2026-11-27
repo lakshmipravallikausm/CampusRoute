@@ -1,0 +1,397 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | CampusRoute{% endblock %}
+
+{% block head %}
+<style>
+    .hero {
+        background: linear-gradient(120deg, #142d4e, #204d70);
+        border-radius: 22px;
+        padding: 65px 55px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        min-height: 370px;
+    }
+
+    .hero::after {
+        content: "⌖";
+        position: absolute;
+        right: 55px;
+        top: -90px;
+        font-size: 350px;
+        color: rgba(255,255,255,.045);
+    }
+
+    .hero-content {
+        max-width: 620px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-label {
+        display: inline-block;
+        background: rgba(255,255,255,.12);
+        padding: 9px 14px;
+        border-radius: 30px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        margin-bottom: 23px;
+        color: #d8f1e6;
+    }
+
+    .hero h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(34px, 5vw, 52px);
+        line-height: 1.2;
+        font-weight: 800;
+        margin-bottom: 17px;
+    }
+
+    .hero h1 span {
+        color: #7dd5ad;
+    }
+
+    .hero p {
+        color: #d0dce8;
+        line-height: 1.8;
+        font-size: 14px;
+        max-width: 500px;
+        margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn {
+        padding: 14px 22px;
+    }
+
+    .btn-white {
+        background: white;
+        color: var(--navy);
+    }
+
+    .btn-white:hover {
+        background: #eaf4ef;
+    }
+
+    .hero-visual {
+        position: relative;
+        z-index: 1;
+        width: 230px;
+        height: 230px;
+        flex-shrink: 0;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 35px;
+        display: grid;
+        place-items: center;
+        font-size: 110px;
+    }
+
+    .section-title {
+        font-family: 'Manrope', sans-serif;
+        color: var(--navy);
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .section-description {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 23px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 30px 0 42px;
+    }
+
+    .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+    }
+
+    .stat-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        background: var(--green-light);
+        color: var(--green);
+        border-radius: 14px;
+        font-size: 23px;
+    }
+
+    .stat-card h3 {
+        font-size: 26px;
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+    }
+
+    .stat-card p {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .feature-card {
+        transition: .25s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: #c5e4d6;
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--green-light);
+        color: var(--green);
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        margin-bottom: 19px;
+    }
+
+    .feature-card h3 {
+        font-family: 'Manrope', sans-serif;
+        color: var(--navy);
+        font-size: 16px;
+        margin-bottom: 9px;
+    }
+
+    .feature-card p {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 17px;
+    }
+
+    .feature-link {
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .bottom-banner {
+        margin-top: 35px;
+        background: #e8f3ee;
+        padding: 30px;
+        border-radius: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .bottom-banner h3 {
+        color: var(--navy);
+        font-family: 'Manrope', sans-serif;
+        font-size: 20px;
+        margin-bottom: 7px;
+    }
+
+    .bottom-banner p {
+        color: #708c80;
+        font-size: 13px;
+    }
+
+    @media(max-width: 750px) {
+        .hero {
+            padding: 38px 25px;
+        }
+
+        .hero-visual {
+            display: none;
+        }
+
+        .stats-grid,
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .bottom-banner {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-label">✦ SMART CAMPUS NAVIGATION SYSTEM</div>
+
+        <h1>
+            Explore Your Campus.<br>
+            Find Your <span>Way.</span>
+        </h1>
+
+        <p>
+            Discover campus locations, explore departments and find
+            your destination with CampusRoute. Your smart companion
+            for a simpler campus experience.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('route') }}" class="btn btn-white">
+                Find a Route ↗
+            </a>
+
+            <a href="{{ url_for('campus_map') }}" class="btn"
+               style="background:rgba(255,255,255,.13);color:white;">
+                Explore Campus
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-visual">⌖</div>
+</section>
+
+<section class="stats-grid">
+
+    <div class="card stat-card">
+        <div class="stat-icon">⌖</div>
+        <div>
+            <h3>{{ total_locations }}</h3>
+            <p>Campus Locations</p>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon">▦</div>
+        <div>
+            <h3>{{ total_departments }}</h3>
+            <p>Departments</p>
+        </div>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon">✓</div>
+        <div>
+            <h3>Easy</h3>
+            <p>Campus Navigation</p>
+        </div>
+    </div>
+
+</section>
+
+<section>
+    <div class="section-title">Everything You Need</div>
+    <p class="section-description">
+        Explore campus services through one simple platform.
+    </p>
+
+    <div class="features-grid">
+
+        <div class="card feature-card">
+            <div class="feature-icon">⌖</div>
+            <h3>Campus Map</h3>
+            <p>
+                Explore different campus buildings and discover
+                important locations.
+            </p>
+            <a href="{{ url_for('campus_map') }}" class="feature-link">
+                Explore Map →
+            </a>
+        </div>
+
+        <div class="card feature-card">
+            <div class="feature-icon">⌕</div>
+            <h3>Find Locations</h3>
+            <p>
+                Quickly search for classrooms, laboratories,
+                offices and other facilities.
+            </p>
+            <a href="{{ url_for('locations') }}" class="feature-link">
+                Find Locations →
+            </a>
+        </div>
+
+        <div class="card feature-card">
+            <div class="feature-icon">➤</div>
+            <h3>Route Finder</h3>
+            <p>
+                Select your starting point and destination
+                to find your campus route.
+            </p>
+            <a href="{{ url_for('route') }}" class="feature-link">
+                Get Directions →
+            </a>
+        </div>
+
+        <div class="card feature-card">
+            <div class="feature-icon">▤</div>
+            <h3>Departments</h3>
+            <p>
+                View department names, building locations
+                and floor information.
+            </p>
+            <a href="{{ url_for('departments') }}" class="feature-link">
+                View Departments →
+            </a>
+        </div>
+
+        <div class="card feature-card">
+            <div class="feature-icon">◎</div>
+            <h3>Building Details</h3>
+            <p>
+                Discover useful information about important
+                campus buildings and facilities.
+            </p>
+            <a href="{{ url_for('locations') }}" class="feature-link">
+                View Details →
+            </a>
+        </div>
+
+        <div class="card feature-card">
+            <div class="feature-icon">✉</div>
+            <h3>Contact Us</h3>
+            <p>
+                Find information about the CampusRoute
+                navigation platform.
+            </p>
+            <a href="{{ url_for('contact') }}" class="feature-link">
+                Learn More →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="bottom-banner">
+    <div>
+        <h3>Ready to explore your campus?</h3>
+        <p>Start discovering campus locations with CampusRoute.</p>
+    </div>
+
+    <a href="{{ url_for('route') }}" class="btn btn-dark">
+        Start Exploring →
+    </a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block title %}Departments | CampusRoute{% endblock %}
+
+{% block head %}
+<style>
+    .department-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .department-card {
+        position: relative;
+        overflow: hidden;
+        transition: .25s ease;
+    }
+
+    .department-card:hover {
+        transform: translateY(-5px);
+        border-color: #b7dfcd;
+        box-shadow: 0 12px 30px rgba(20, 45, 78, .07);
+    }
+
+    .department-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--green-light);
+        color: var(--green);
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        margin-bottom: 19px;
+    }
+
+    .department-label {
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        margin-bottom: 9px;
+    }
+
+    .department-card h3 {
+        font-family: 'Manrope', sans-serif;
+        color: var(--navy);
+        font-size: 16px;
+        line-height: 1.5;
+        min-height: 45px;
+    }
+
+    .department-card p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        margin-top: 9px;
+        min-height: 45px;
+    }
+
+    .department-meta {
+        border-top: 1px solid var(--border);
+        margin-top: 17px;
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 11px;
+        color: var(--green);
+        font-weight: 700;
+    }
+
+    .department-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--muted);
+    }
+
+    @media(max-width: 800px) {
+        .department-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media(max-width: 500px) {
+        .department-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">ACADEMIC DIRECTORY</div>
+    <h1>Our Departments</h1>
+    <p>Explore academic departments and their campus locations.</p>
+</div>
+
+<div class="department-grid">
+
+    {% for department in departments %}
+
+    <div class="card department-card">
+
+        <div class="department-icon">▦</div>
+
+        <div class="department-label">ACADEMIC DEPARTMENT</div>
+
+        <h3>{{ department.name }}</h3>
+
+        <p>{{ department.description }}</p>
+
+        <div class="department-meta">
+            <span>⌖ {{ department.building }}</span>
+            <span>{{ department.floor }}</span>
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="card empty-state">
+        <h3>No departments available</h3>
+        <p style="margin-top: 9px;">
+            Department information will appear here.
+        </p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
