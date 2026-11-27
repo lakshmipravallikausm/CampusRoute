@@ -6,10 +6,14 @@ from route_algorithm import find_shortest_route
 app = Flask(__name__)
 app.secret_key = "campusroute_secret_key"
 
+# Initialize database when the application starts
+init_db()
+
 
 @app.route("/")
 def index():
     conn = get_db_connection()
+
     total_locations = conn.execute(
         "SELECT COUNT(*) FROM locations"
     ).fetchone()[0]
@@ -30,9 +34,11 @@ def index():
 @app.route("/map")
 def campus_map():
     conn = get_db_connection()
+
     locations = conn.execute(
         "SELECT * FROM locations ORDER BY name"
     ).fetchall()
+
     conn.close()
 
     return render_template("map.html", locations=locations)
@@ -101,6 +107,7 @@ def route():
                 walking_time = round(distance / 80)
 
                 conn = get_db_connection()
+
                 conn.execute(
                     """
                     INSERT INTO route_history (source, destination)
@@ -108,6 +115,7 @@ def route():
                     """,
                     (source, destination)
                 )
+
                 conn.commit()
                 conn.close()
 
@@ -154,5 +162,4 @@ def page_not_found(error):
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True, host="127.0.0.1", port=5000)
